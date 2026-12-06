@@ -63,13 +63,28 @@ export default function App() {
                 <a className="text-link" href={links.bizCode + '/blob/main/docs/architecture.md'}>Architecture</a>
               </div>
             </div>
-            <div className="illustration" aria-hidden="true">
-              <div className="mock-card">
-                <div className="mock-head"><span>Bizdwaar</span><span className="mock-dot" /></div>
-                <p>FROM DESCRIPTION TO BUSINESS PAGE</p>
-                <ol><li>Describe your business</li><li>Review the draft</li><li>Publish when it’s ready</li></ol>
+            <aside className="illustration" aria-labelledby="biz-workflow-title">
+              <div className="walkthrough">
+                <div className="walkthrough-top">
+                  <span>INTERACTIVE EXAMPLE</span>
+                  <span className="demo-badge">No live AI</span>
+                </div>
+                <h4 id="biz-workflow-title">Would you publish this?</h4>
+                <p className="walkthrough-intro">Step through a fictional product listing and see what Bizdwaar refuses to guess.</p>
+                <details open>
+                  <summary><span className="step-number">01</span> The seller describes a product</summary>
+                  <div className="step-body"><p><strong>Sara:</strong> “I make hand-poured lavender candles in glass jars.”</p></div>
+                </details>
+                <details>
+                  <summary><span className="step-number">02</span> AI drafts, but doesn’t guess</summary>
+                  <div className="step-body"><p><strong>Draft:</strong> Hand-poured lavender candle in a glass jar.</p><p><strong>Still needed:</strong> What’s the price? How big is the candle?</p></div>
+                </details>
+                <details>
+                  <summary><span className="step-number">03</span> The owner decides what goes live</summary>
+                  <div className="step-body"><p><strong>Sara confirms:</strong> ₹450, 150 g.</p><p><strong>Ready to publish:</strong> Hand-poured lavender candle · 150 g · ₹450.</p></div>
+                </details>
               </div>
-            </div>
+            </aside>
           </article>
           <article className="project">
             <div>
