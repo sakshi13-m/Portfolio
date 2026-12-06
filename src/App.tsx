@@ -9,11 +9,15 @@ const links = {
   movieCode: 'https://github.com/sakshi13-m/Movie-List-App',
 };
 
-const strengths = [
-  { number: '01', title: 'Frontend architecture', text: 'React, TypeScript, micro-frontends, and reusable component libraries.' },
-  { number: '02', title: 'Accessible interactions', text: 'Keyboard navigation, screen-reader testing with NVDA, and responsive layouts.' },
-  { number: '03', title: 'Performance & quality', text: 'State management, fewer unnecessary requests, and testing with Jest and Cypress.' },
+const skillGroups = [
+  { id: 'frontend', number: '01', title: 'Frontend architecture', text: 'Reusable components, shared state, and micro-frontends.', tags: ['React', 'TypeScript', 'Redux Toolkit', 'React Context', 'Micro-frontends', 'Storybook'] },
+  { id: 'quality', number: '02', title: 'Accessibility & quality', text: 'Keyboard and screen-reader testing, responsive layouts, and automated tests.', tags: ['NVDA', 'Jest', 'Cypress', 'Responsive design'] },
+  { id: 'ai', number: '03', title: 'Applied AI', text: 'In Bizdwaar, I built a catalogue drafting flow that asks for missing facts and lets the owner review before publishing.', tags: ['Claude API', 'LLM integration', 'Prompt design', 'Human-in-the-loop review'] },
 ];
+
+function Tags({ label, items }: { label: string; items: readonly string[] }) {
+  return <ul className="tags" aria-label={label}>{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
 
 export default function App() {
   return (
@@ -24,6 +28,7 @@ export default function App() {
         <nav aria-label="Main navigation">
           <a href="#projects">Work</a>
           <a href="#experience">Experience</a>
+          <a href="#skills">Tech stack</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -32,10 +37,10 @@ export default function App() {
           <div>
             <p className="eyebrow">FRONTEND ENGINEER <span aria-hidden="true">·</span> BENGALURU, INDIA</p>
             <h1 id="hero-title">I’m Sakshi.<br /><em>I make complex work feel simple.</em></h1>
-            <p className="intro">I build accessible, performant web products with React and TypeScript. Here’s what I’ve shipped, what I’m building next, and how I approach the problems in between.</p>
+            <p className="intro">I build accessible, performant web products with React and TypeScript. At NatWest, that’s meant building for carbon tracking and single sign-on. In my own projects, I’m exploring where AI helps and where people should stay in control.</p>
             <div className="actions">
               <a className="button primary" href="#projects">See selected work <span aria-hidden="true">↓</span></a>
-              <a className="button secondary" href={links.github}>GitHub <span aria-hidden="true">↗</span></a>
+              <a className="button secondary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <aside className="build-index" aria-label="Project index">
@@ -43,7 +48,7 @@ export default function App() {
             <a href="#expense-manager"><span className="index-icon icon-mint" aria-hidden="true">↗</span><span><strong>Expense Manager</strong><small>Currently building</small></span><span aria-hidden="true">01</span></a>
             <a href="#movieflix"><span className="index-icon icon-peach" aria-hidden="true">▷</span><span><strong>MovieFlix</strong><small>Live frontend demo</small></span><span aria-hidden="true">02</span></a>
             <a href="#bizdwaar"><span className="index-icon icon-lavender" aria-hidden="true">✳</span><span><strong>Bizdwaar</strong><small>AI product case study</small></span><span aria-hidden="true">03</span></a>
-            <div className="index-proof"><strong>40<span>%</span></strong><p>fewer API calls after a React state-management improvement.</p></div>
+            <div className="index-proof"><strong>40<span>%</span></strong><p>fewer API calls after a state-management refactor at NatWest.</p></div>
           </aside>
         </section>
 
@@ -78,6 +83,7 @@ export default function App() {
                 <p className="eyebrow">FRONTEND PROJECT</p>
                 <h3 id="movie-title">MovieFlix</h3>
                 <p>A responsive movie browser with release-year groups and genre filters. Try it with a sample catalogue, no sign-in required.</p>
+                <Tags label="MovieFlix technologies" items={['React', 'TypeScript', 'Sass']} />
                 <div className="actions">
                   <a className="button secondary" href={links.movie}>Try MovieFlix <span aria-hidden="true">↗</span></a>
                   <a className="text-link" href={links.movieCode}>Source code</a>
@@ -91,7 +97,7 @@ export default function App() {
               <h3 id="biz-title">Bizdwaar</h3>
               <p>An AI-assisted catalogue builder for Indian micro-businesses. Owners describe what they sell, review the draft, and publish a business page that can receive customer enquiries.</p>
               <p><strong>The design decision:</strong> Ask for missing prices or product details instead of guessing.</p>
-              <ul className="tags" aria-label="Bizdwaar technologies"><li>React</li><li>Node.js</li><li>Claude</li></ul>
+              <Tags label="Bizdwaar technologies" items={['Claude API', 'React', 'Node.js', 'Express']} />
               <div className="actions">
                 <a className="button secondary" href={links.bizCode}>View repository <span aria-hidden="true">↗</span></a>
                 <a className="text-link" href={links.bizCode + '/blob/main/docs/architecture.md'}>Architecture</a>
@@ -125,15 +131,63 @@ export default function App() {
         <section className="wrap experience" id="experience" aria-labelledby="experience-title">
           <p className="eyebrow">02 / EXPERIENCE</p>
           <h2 id="experience-title">Frontend work, in practice.</h2>
-          <div className="role"><div><h3>NatWest Group</h3><p>Engineering · Sep 2022 onward</p></div><p>Built React and TypeScript modules for Carbon Planner and worked on an SSO micro-frontend. Improved shared state management to reduce API calls by 40%.</p></div>
-          <div className="role"><div><h3>Deqode</h3><p>Solution Engineer · Jan 2021 to Sep 2022</p></div><p>Built reusable Storybook components, integrated Auth0 and Sentry, and helped bring React apps and their component library into a shared monorepo.</p></div>
-          <div className="strengths" id="skills" aria-label="Core skills">
-            {strengths.map(item => <div key={item.number}><p className="eyebrow">{item.number}</p><h3>{item.title}</h3><p>{item.text}</p></div>)}
+          <p className="section-intro">From reusable UI at Deqode to frontend performance, accessibility, and sign-in at NatWest.</p>
+          <article className="career-card" aria-labelledby="natwest-title">
+            <header className="career-header">
+              <div>
+                <p className="eyebrow">SEP 2022 TO PRESENT</p>
+                <h3 id="natwest-title">NatWest Group</h3>
+                <p className="career-title">Senior Software Engineer</p>
+              </div>
+              <p className="promotion">Promoted in 2025</p>
+            </header>
+            <div className="career-grid">
+              <div className="career-detail">
+                <h4>Carbon Planner</h4>
+                <p>Built responsive React and TypeScript components for a carbon emissions tracker, helping cut page load time by <strong>30%</strong>.</p>
+              </div>
+              <div className="career-detail">
+                <h4>Frontend performance</h4>
+                <p>Refactored shared state with React Context and Redux, reducing redundant API requests by <strong>40%</strong>.</p>
+              </div>
+              <div className="career-detail">
+                <h4>Single sign-on</h4>
+                <p>Built a micro-frontend that lets users sign in to third-party applications through a shared login flow.</p>
+              </div>
+              <div className="career-detail">
+                <h4>Accessibility & team practices</h4>
+                <p>Improved keyboard and screen-reader access, mentored junior engineers, and wrote technical documentation to share how features worked.</p>
+              </div>
+            </div>
+            <Tags label="NatWest technologies" items={['React', 'TypeScript', 'Redux', 'React Context', 'Micro-frontends', 'NVDA']} />
+          </article>
+          <article className="role" aria-labelledby="deqode-title">
+            <div><h3 id="deqode-title">Deqode</h3><p>Solution Engineer · Jan 2021 to Sep 2022</p></div>
+            <div>
+              <p>Built a reusable Storybook component library, integrated Auth0 for sign-in and Sentry for error monitoring, and brought React apps and shared components into a Lerna monorepo.</p>
+              <Tags label="Deqode technologies" items={['React', 'Storybook', 'Auth0', 'Sentry', 'Lerna']} />
+            </div>
+          </article>
+        </section>
+
+        <section className="wrap skills" id="skills" aria-labelledby="skills-title">
+          <p className="eyebrow">03 / TECH STACK</p>
+          <h2 id="skills-title">What I work with.</h2>
+          <div className="strengths">
+            {skillGroups.map(item => (
+              <article key={item.id} className={`skill-card skill-${item.id}`}>
+                <p className="eyebrow">{item.number}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <Tags label={`${item.title} skills`} items={item.tags} />
+                {item.id === 'ai' && <a className="text-link" href="#bizdwaar">See the Bizdwaar walkthrough <span aria-hidden="true">↗</span></a>}
+              </article>
+            ))}
           </div>
         </section>
 
         <section className="contact wrap" id="contact" aria-labelledby="contact-title">
-          <div><p className="eyebrow">03 / CONTACT</p><h2 id="contact-title">Let’s talk frontend.</h2><p>Reach out about frontend engineering roles or the projects here.</p></div>
+          <div><p className="eyebrow">04 / CONTACT</p><h2 id="contact-title">Let’s talk frontend.</h2><p>Reach out about frontend engineering roles or the projects here.</p></div>
           <div className="actions">
             <a className="button primary" href="mailto:sakshiwork8@gmail.com">Email me <span aria-hidden="true">↗</span></a>
             <a className="text-link" href={links.linkedin}>LinkedIn</a>
