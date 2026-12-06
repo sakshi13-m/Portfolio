@@ -45,3 +45,13 @@ test('shows the NatWest promotion, published impact, and evidence for AI skills'
   expect(screen.getByRole('list', { name: 'Applied AI skills' })).toHaveTextContent('Claude API');
   expect(screen.getByRole('link', { name: /see the bizdwaar walkthrough/i })).toHaveAttribute('href', '#bizdwaar');
 });
+
+test('gives Deqode its own experience card, award and technology tags', () => {
+  render(<App />);
+  const deqode = screen.getByRole('article', { name: 'Deqode' });
+  expect(deqode).toHaveClass('career-card');
+  expect(deqode).toHaveTextContent('Started as an intern');
+  expect(deqode).toHaveTextContent('Rockstar Award');
+  expect(deqode).toHaveTextContent('Fintech calculator');
+  expect(screen.getByRole('list', { name: 'Deqode technologies' })).toHaveTextContent('Storybook');
+});
