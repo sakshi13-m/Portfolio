@@ -33,3 +33,15 @@ test('shows Expense Manager as work in progress, not a live demo', () => {
   expect(expense.querySelector('a')).toBeNull();
   expect(screen.getByRole('link', { name: /expense manager currently building/i })).toHaveAttribute('href', '#expense-manager');
 });
+
+test('shows the NatWest promotion, published impact, and evidence for AI skills', () => {
+  render(<App />);
+  const natwest = screen.getByRole('article', { name: 'NatWest Group' });
+  expect(natwest).toHaveTextContent('Senior Software Engineer');
+  expect(natwest).toHaveTextContent('Promoted in 2025');
+  expect(natwest).toHaveTextContent('30%');
+  expect(natwest).toHaveTextContent('40%');
+  expect(screen.getByRole('list', { name: 'NatWest technologies' })).toHaveTextContent('React Context');
+  expect(screen.getByRole('list', { name: 'Applied AI skills' })).toHaveTextContent('Claude API');
+  expect(screen.getByRole('link', { name: /see the bizdwaar walkthrough/i })).toHaveAttribute('href', '#bizdwaar');
+});
