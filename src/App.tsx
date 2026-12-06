@@ -161,12 +161,35 @@ export default function App() {
             </div>
             <Tags label="NatWest technologies" items={['React', 'TypeScript', 'Redux', 'React Context', 'Micro-frontends', 'NVDA']} />
           </article>
-          <article className="role" aria-labelledby="deqode-title">
-            <div><h3 id="deqode-title">Deqode</h3><p>Solution Engineer · Jan 2021 to Sep 2022</p></div>
-            <div>
-              <p>Built a reusable Storybook component library, integrated Auth0 for sign-in and Sentry for error monitoring, and brought React apps and shared components into a Lerna monorepo.</p>
-              <Tags label="Deqode technologies" items={['React', 'Storybook', 'Auth0', 'Sentry', 'Lerna']} />
+          <article className="career-card career-deqode" aria-labelledby="deqode-title">
+            <header className="career-header">
+              <div>
+                <p className="eyebrow">JAN 2021 TO SEP 2022</p>
+                <h3 id="deqode-title">Deqode</h3>
+                <p className="career-title">Solution Engineer</p>
+                <p className="career-note">Started as an intern in January 2021 and moved into the Solution Engineer role in June.</p>
+              </div>
+              <p className="promotion">Rockstar Award · Frontend · 2021–22</p>
+            </header>
+            <div className="career-grid">
+              <div className="career-detail">
+                <h4>Reusable UI</h4>
+                <p>Built a Storybook library so shared React components could be developed and reviewed in isolation.</p>
+              </div>
+              <div className="career-detail">
+                <h4>Fintech calculator</h4>
+                <p>Built a React tool that calculates available financing from a home’s value and charts the results returned by the API.</p>
+              </div>
+              <div className="career-detail">
+                <h4>Sign-in &amp; error monitoring</h4>
+                <p>Integrated Auth0 for sign-in and Sentry to capture frontend errors.</p>
+              </div>
+              <div className="career-detail">
+                <h4>App structure &amp; state</h4>
+                <p>Worked in a shared Lerna monorepo and integrated Redux to manage application state.</p>
+              </div>
             </div>
+            <Tags label="Deqode technologies" items={['React', 'Redux', 'Storybook', 'Auth0', 'Sentry', 'Lerna']} />
           </article>
         </section>
 
