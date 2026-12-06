@@ -7,8 +7,9 @@ test('links from the hero to selected work and exposes working demo destinations
   render(<App />);
   expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main-content');
   expect(screen.getByRole('link', { name: /see selected work/i })).toHaveAttribute('href', '#projects');
-  expect(screen.getByRole('region', { name: /see what i’ve shipped/i })).toHaveAttribute('id', 'projects');
-  expect(screen.getByRole('link', { name: /try bizdwaar/i })).toHaveAttribute('href', 'https://bizdwaar.in/');
+  expect(screen.getByRole('region', { name: /selected work/i })).toHaveAttribute('id', 'projects');
+  expect(screen.getByRole('link', { name: /view repository/i })).toHaveAttribute('href', 'https://github.com/sakshi13-m/BizDwaar');
+  expect(screen.queryByRole('link', { name: /try bizdwaar/i })).not.toBeInTheDocument();
   expect(screen.getByRole('link', { name: /try movieflix/i })).toHaveAttribute('href', 'https://sakshi13-m.github.io/Movie-List-App/');
 });
 
@@ -23,4 +24,12 @@ test('the Bizdwaar example separates the draft from the owner-approved listing',
   expect(draft).toHaveTextContent('What’s the price?');
   expect(draft).not.toHaveTextContent('₹450');
   expect(review).toHaveTextContent('150 g · ₹450');
+});
+
+test('shows Expense Manager as work in progress, not a live demo', () => {
+  render(<App />);
+  const expense = screen.getByRole('article', { name: 'Expense Manager' });
+  expect(expense).toHaveTextContent('In development');
+  expect(expense.querySelector('a')).toBeNull();
+  expect(screen.getByRole('link', { name: /expense manager currently building/i })).toHaveAttribute('href', '#expense-manager');
 });
