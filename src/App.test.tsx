@@ -11,3 +11,16 @@ test('links from the hero to selected work and exposes working demo destinations
   expect(screen.getByRole('link', { name: /try bizdwaar/i })).toHaveAttribute('href', 'https://bizdwaar.in/');
   expect(screen.getByRole('link', { name: /try movieflix/i })).toHaveAttribute('href', 'https://sakshi13-m.github.io/Movie-List-App/');
 });
+
+test('the Bizdwaar example separates the draft from the owner-approved listing', () => {
+  render(<App />);
+  const draft = screen.getByText(/AI drafts, but doesn’t guess/i).closest('details');
+  const review = screen.getByText(/the owner decides what goes live/i).closest('details');
+  expect(draft).not.toBeNull();
+  expect(review).not.toBeNull();
+  expect(draft).not.toHaveAttribute('open');
+  expect(review).not.toHaveAttribute('open');
+  expect(draft).toHaveTextContent('What’s the price?');
+  expect(draft).not.toHaveTextContent('₹450');
+  expect(review).toHaveTextContent('150 g · ₹450');
+});
